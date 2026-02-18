@@ -1,36 +1,156 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+📄 Smart Bookmark App — README
+🔖 Smart Bookmark App
 
-## Getting Started
+A full-stack bookmark manager that allows users to securely save, manage, and access personal bookmarks using Google authentication. Built with modern web technologies and deployed for real-world usage.
 
-First, run the development server:
+🔗 Live Demo: https://your-vercel-url.vercel.app
 
-```bash
+📦 GitHub Repo: https://github.com/your-username/smart-bookmark-app
+
+✨ Features
+
+🔐 Google OAuth Authentication (Supabase Auth)
+
+➕ Add bookmarks (Title + URL)
+
+🗑️ Delete bookmarks
+
+👤 Private per-user data (Row Level Security)
+
+⚡ Real-time sync across tabs
+
+🌐 Open links in new tab
+
+🎨 Modern responsive UI
+
+🚀 Deployed on Vercel
+
+🛠️ Tech Stack
+Frontend
+
+Next.js (App Router)
+
+React
+
+Tailwind CSS
+
+Backend / Services
+
+Supabase
+
+Authentication (Google OAuth)
+
+PostgreSQL Database
+
+Row Level Security
+
+Realtime subscriptions
+
+Deployment
+
+Vercel
+
+🔐 Authentication Flow
+
+Users sign in exclusively via Google OAuth.
+Supabase handles authentication securely and returns a session used for all database operations.
+
+🧠 Database Design
+Table: bookmarks
+Column	Type	Description
+id	UUID	Primary key
+user_id	UUID	Linked to auth.users
+title	TEXT	Bookmark title
+url	TEXT	Bookmark URL
+created_at	TIMESTAMP	Creation time
+🔒 Security (Row Level Security)
+
+Bookmarks are private to each user using Supabase RLS policies:
+
+Users can only read their own bookmarks
+
+Users can only insert bookmarks with their user ID
+
+Users can only delete their own bookmarks
+
+⚡ Real-Time Updates
+
+Supabase Realtime subscriptions allow:
+
+Instant updates across multiple tabs
+
+Live UI refresh when bookmarks change
+
+🚀 Local Setup Instructions
+1️⃣ Clone Repository
+git clone https://github.com/your-username/smart-bookmark-app.git
+cd smart-bookmark-app
+
+2️⃣ Install Dependencies
+npm install
+
+3️⃣ Configure Environment Variables
+
+Create .env.local:
+
+NEXT_PUBLIC_SUPABASE_URL=your_project_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_publishable_key
+
+4️⃣ Run Development Server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Open:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+http://localhost:3000
 
-## Learn More
+🌍 Deployment
 
-To learn more about Next.js, take a look at the following resources:
+Deployed using Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Steps:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Push project to GitHub
 
-## Deploy on Vercel
+Import repository into Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add environment variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy
+
+⚠️ Problems Faced & Solutions
+Problem 1 — Google OAuth Redirect Issues
+
+Issue: Redirect mismatch errors during login
+Solution: Added correct callback URL in Google Cloud Console and Supabase Auth settings.
+
+Problem 2 — Real-Time Updates Not Working
+
+Issue: Bookmarks were not syncing across tabs
+Solution: Enabled Supabase Realtime publication for the bookmarks table.
+
+Problem 3 — URL Opening as Local Route
+
+Issue: Entered URLs without protocol opened as internal routes
+Solution: Implemented automatic addition of https:// for URLs missing protocol.
+
+Problem 4 — Environment Variables Not Loading
+
+Issue: App failed to connect to Supabase
+Solution: Restarted development server after adding .env.local.
+
+🎯 Future Improvements
+
+Bookmark editing
+
+Search & filtering
+
+Folders / categories
+
+Import/export bookmarks
+
+Mobile-optimized UI
+
+👨‍💻 Author
+
+Developed as part of a technical assignment demonstrating full-stack development skills using modern tools.
